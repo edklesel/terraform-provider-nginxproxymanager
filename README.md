@@ -42,6 +42,8 @@ terraform {
 The provider is tested against the following versions in CI:
 - 2.15.1
 - 2.16.0
+- 2.17.0
+- 2.17.1
 
 Due to API changes, the minimum required version for Nginx Proxy Manager is 2.15.0.
 
