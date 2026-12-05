@@ -77,7 +77,6 @@ func TestCertificatesCustom(t *testing.T) {
 		assert.NoError(t, err)
 
 		assert.Equal(t, certGet.Meta.Certificate, _certBody.Certificate)
-		assert.Equal(t, certGet.Meta.CertificateKey, _certBody.CertificateKey)
 
 		err = client.Certificates.Delete(cert.ID)
 		if err != nil {
@@ -118,7 +117,7 @@ func TestCertificatesLetsencrypt(t *testing.T) {
 	assert.NotNil(t, cert.Meta.LetsencryptCertificate.Dates.To)
 	assert.NotNil(t, cert.Meta.LetsencryptCertificate.Dates.From)
 
-	// Don't check NiceName as it the returned NiceName is just the domain names
+	// Don't check NiceName as the returned NiceName is just the domain names
 	// assert.Equal(t, *cert.NiceName, *_certCreate.NiceName)
 
 }

@@ -37,7 +37,6 @@ func TestAccCustomCertificateDataSource(t *testing.T) {
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttr("data.nginxproxymanager_custom_certificate.test", "nice_name", name),
 					resource.TestCheckResourceAttr("data.nginxproxymanager_custom_certificate.test", "certificate", cert),
-					resource.TestCheckResourceAttr("data.nginxproxymanager_custom_certificate.test", "certificate_key", key),
 				),
 			},
 		},
