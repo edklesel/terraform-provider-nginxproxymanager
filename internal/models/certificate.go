@@ -20,10 +20,14 @@ type LetsencryptCertificateModel struct {
 	// Issuer                 types.String   `tfsdk:"issuer"`
 }
 
-type CustomCertificateModel struct {
+type CustomCertificateDataModel struct {
 	ID                      types.String `tfsdk:"id"`
 	NiceName                types.String `tfsdk:"nice_name"`
 	Certificate             types.String `tfsdk:"certificate"`
-	CertificateKey          types.String `tfsdk:"certificate_key"`
 	IntermediateCertificate types.String `tfsdk:"intermediate_certificate"`
+}
+
+type CustomCertificateModel struct {
+	CustomCertificateDataModel
+	CertificateKey types.String `tfsdk:"certificate_key"`
 }

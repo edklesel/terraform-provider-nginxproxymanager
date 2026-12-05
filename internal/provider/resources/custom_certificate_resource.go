@@ -67,6 +67,7 @@ func (r *customCertificateResource) Schema(_ context.Context, _ resource.SchemaR
 			"certificate_key": schema.StringAttribute{
 				Required:    true,
 				Sensitive:   true,
+				WriteOnly:   true,
 				Description: "Private key of the certificate in PEM format.",
 				PlanModifiers: []planmodifier.String{
 					stringplanmodifier.RequiresReplace(),
@@ -86,7 +87,13 @@ func (r *customCertificateResource) Schema(_ context.Context, _ resource.SchemaR
 func (r *customCertificateResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	var plan models.CustomCertificateModel
 	diags := req.Plan.Get(ctx, &plan)
+	resp.Diagnostics.Append(diags...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
 
+	var config models.CustomCertificateModel
+	diags = req.Config.Get(ctx, &config)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
 		return
@@ -101,7 +108,7 @@ func (r *customCertificateResource) Create(ctx context.Context, req resource.Cre
 
 	certUpload := sdk.CertificateUpload{
 		Certificate:    plan.Certificate.ValueStringPointer(),
-		CertificateKey: plan.CertificateKey.ValueStringPointer(),
+		CertificateKey: config.CertificateKey.ValueStringPointer(),
 	}
 	if !plan.IntermediateCertificate.IsNull() {
 		certUpload.IntermediateCertificate = plan.IntermediateCertificate.ValueStringPointer()
@@ -150,7 +157,7 @@ func (r *customCertificateResource) Create(ctx context.Context, req resource.Cre
 	plan.ID = types.StringValue(strconv.Itoa(certificate.ID))
 	plan.NiceName = types.StringValue(*certGet.NiceName)
 	plan.Certificate = types.StringValue(*certGet.Meta.Certificate)
-	plan.CertificateKey = types.StringValue(*certGet.Meta.CertificateKey)
+	plan.CertificateKey = types.StringNull()
 
 	diags = resp.State.Set(ctx, plan)
 	resp.Diagnostics.Append(diags...)
@@ -193,7 +200,7 @@ func (r *customCertificateResource) Read(ctx context.Context, req resource.ReadR
 
 	state.NiceName = types.StringValue(*certificate.NiceName)
 	state.Certificate = types.StringValue(*certificate.Meta.Certificate)
-	state.CertificateKey = types.StringValue(*certificate.Meta.CertificateKey)
+	state.CertificateKey = types.StringNull()
 
 	diags = resp.State.Set(ctx, &state)
 	resp.Diagnostics.Append(diags...)

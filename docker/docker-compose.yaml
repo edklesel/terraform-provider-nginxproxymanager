@@ -3,7 +3,7 @@
 
 services:
   npm:
-    image: jc21/nginx-proxy-manager:${NPM_VERSION:-2.16.0}
+    image: jc21/nginx-proxy-manager:${NPM_VERSION:-2.17.1}
     ports:
     - 81:81
     volumes:
