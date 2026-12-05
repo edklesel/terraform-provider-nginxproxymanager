@@ -45,8 +45,10 @@ resource "nginxproxymanager_custom_certificate" "example" {
 
 ### Required
 
+> **NOTE**: [Write-only arguments](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments) are supported in Terraform 1.11 and later.
+
 - `certificate` (String) Body of the certificate in PEM format.
-- `certificate_key` (String, Sensitive) Private key of the certificate in PEM format.
+- `certificate_key` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Private key of the certificate in PEM format.
 
 ### Optional
 
