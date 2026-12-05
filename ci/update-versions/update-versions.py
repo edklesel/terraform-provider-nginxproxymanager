@@ -10,6 +10,7 @@ WORKFLOW_PATH = ".github/workflows/test.yml"
 JOB_NAME = "test-sdk"
 MIN_VERSION = (2, 15, 0)  # Always included as a floor
 README_PATH = "README.md"
+DOCKER_COMPOSE_PATH = "docker/docker-compose.yaml"
 
 # ── Fetch releases (all pages) ────────────────────────────────────
 token = os.environ["GITHUB_TOKEN"]
@@ -84,6 +85,32 @@ else:
     print("Updated VERSION matrix:")
     for v in result:
         print(f"  - {v}")
+
+# ── Update the default NPM image version ──────────────────────────
+latest_version = max(result, key=lambda v: tuple(map(int, v.split("."))))
+
+with open(DOCKER_COMPOSE_PATH) as f:
+    docker_compose = f.read()
+
+updated_docker_compose, replacements = re.subn(
+    r"(?m)^([ \t]*image:[ \t]*jc21/nginx-proxy-manager:\$\{NPM_VERSION:-)[^}\r\n]+(\}[ \t]*)$",
+    lambda match: f"{match.group(1)}{latest_version}{match.group(2)}",
+    docker_compose,
+)
+
+if replacements != 1:
+    raise ValueError(
+        f"Expected exactly one default NPM image version in {DOCKER_COMPOSE_PATH}, "
+        f"found {replacements}."
+    )
+
+if updated_docker_compose == docker_compose:
+    print("Default NPM image version unchanged, skipping.")
+else:
+    with open(DOCKER_COMPOSE_PATH, "w") as f:
+        f.write(updated_docker_compose)
+
+    print(f"Updated default NPM image version to {latest_version}.")
 
 # ── Update README ─────────────────────────────────────────────────
 with open(README_PATH) as f:
