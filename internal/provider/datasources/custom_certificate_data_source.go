@@ -48,11 +48,6 @@ func (r *customCertificateDataSource) Schema(_ context.Context, _ datasource.Sch
 				Computed:    true,
 				Description: "Body of the certificate in PEM format.",
 			},
-			"certificate_key": schema.StringAttribute{
-				Computed:    true,
-				Sensitive:   true,
-				Description: "Private key of the certificate in PEM format.",
-			},
 			// Not implemented in the return from the API request
 			"intermediate_certificate": schema.StringAttribute{
 				Optional:    true,
@@ -64,7 +59,7 @@ func (r *customCertificateDataSource) Schema(_ context.Context, _ datasource.Sch
 
 func (r *customCertificateDataSource) Read(ctx context.Context, req datasource.ReadRequest, resp *datasource.ReadResponse) {
 
-	var state models.CustomCertificateModel
+	var state models.CustomCertificateDataModel
 	diags := req.Config.Get(ctx, &state)
 	resp.Diagnostics.Append(diags...)
 	if resp.Diagnostics.HasError() {
@@ -91,7 +86,6 @@ func (r *customCertificateDataSource) Read(ctx context.Context, req datasource.R
 
 	state.NiceName = types.StringValue(*certificate.NiceName)
 	state.Certificate = types.StringValue(*certificate.Meta.Certificate)
-	state.CertificateKey = types.StringValue(*certificate.Meta.CertificateKey)
 
 	diags = resp.State.Set(ctx, &state)
 	resp.Diagnostics.Append(diags...)

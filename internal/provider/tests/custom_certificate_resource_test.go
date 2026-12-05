@@ -36,7 +36,6 @@ func TestAccCustomCertificateResource(t *testing.T) {
 					resource.TestCheckResourceAttrSet("nginxproxymanager_custom_certificate.test", "id"),
 					resource.TestCheckResourceAttr("nginxproxymanager_custom_certificate.test", "nice_name", name),
 					resource.TestCheckResourceAttr("nginxproxymanager_custom_certificate.test", "certificate", cert),
-					resource.TestCheckResourceAttr("nginxproxymanager_custom_certificate.test", "certificate_key", key),
 				),
 			},
 			{

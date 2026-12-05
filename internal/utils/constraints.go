@@ -14,7 +14,7 @@ import (
 var (
 	// Certificate constraints.
 	FieldLetsencryptEmail, _        = version.NewConstraint("< 2.13.0")
-	ReturnDNSProviderCredentials, _ = version.NewConstraint("<2.13.0")
+	ReturnDNSProviderCredentials, _ = version.NewConstraint("< 2.13.0")
 )
 
 func CheckAttribute(r *sdk.Client, c *version.Constraints) bool {

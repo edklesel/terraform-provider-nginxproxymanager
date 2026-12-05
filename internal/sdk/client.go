@@ -142,7 +142,7 @@ func NewClient(url string, auth AuthStruct) *Client {
 	client.Certificates = &certObject{
 		client:          client,
 		apiPath:         "nginx/certificates",
-		writeOnlyFields: []string{"Meta.DNSProviderCredentials"},
+		writeOnlyFields: []string{"Meta.DNSProviderCredentials", "Meta.CertificateKey"},
 	}
 
 	_ver, err := client.GetVersion()
